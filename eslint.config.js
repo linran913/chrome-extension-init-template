@@ -30,7 +30,8 @@ export default [
         ...globals.webextensions,
         ...globals.es2021,
         ...globals.jquery,
-        ...globals.serviceworker
+        ...globals.serviceworker,
+        DEBUG: 'boolean'
       }
     }
   },
@@ -38,7 +39,8 @@ export default [
     files: ['webpack.config.js'],
     languageOptions: {
       globals: {
-        ...globals.node
+        ...globals.node,
+        ...globals.es2015
       }
     }
   },

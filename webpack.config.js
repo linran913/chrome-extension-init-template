@@ -2,6 +2,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import CopyPlugin from 'copy-webpack-plugin';
 import ZipPlugin from 'zip-webpack-plugin';
+import webpack from 'webpack';
 
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
@@ -44,6 +45,9 @@ export default {
             filename: `${ExtensionInfo.name.replace(/\s+/g, '-')}-${ExtensionInfo.version}.zip`
           })
         ]
-      : [])
+      : []),
+    new webpack.DefinePlugin({
+      DEBUG: JSON.stringify(!isProduction)
+    })
   ]
 };
