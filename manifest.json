@@ -1,10 +1,32 @@
 {
-  "name": "chrome-extension-init-template",
-  "description": "Base Extension",
-  "version": "0.0.1",
+  "name": "Chrome Extension Template",
+  "description": "Base Extension Template",
+  "version": "0.0.0",
   "manifest_version": 3,
+  "icons": {
+    "16": "public/assets/puzzle-icon.png",
+    "32": "public/assets/puzzle-icon.png",
+    "48": "public/assets/puzzle-icon.png",
+    "128": "public/assets/puzzle-icon.png"
+  },
   "action": {
     "default_popup": "src/popup/index.html",
     "default_icon": "public/assets/puzzle-icon.png"
-  }
+  },
+  "side_panel": {
+    "default_path": "src/sidepanel/index.html"
+  },
+  "background": {
+    "service_worker": "src/service-worker/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "permissions": ["storage", "scripting", "activeTab", "sidePanel"]
 }
