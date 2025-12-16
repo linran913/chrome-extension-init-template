@@ -1,0 +1,10 @@
+{
+  "name": "chrome-extension-init-template",
+  "description": "Base Extension",
+  "version": "0.0.1",
+  "manifest_version": 3,
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_icon": "public/assets/puzzle-icon.png"
+  }
+}
