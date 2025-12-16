@@ -10,20 +10,20 @@
     "128": "public/assets/puzzle-icon.png"
   },
   "action": {
-    "default_popup": "src/popup/index.html",
+    "default_popup": "popup.html",
     "default_icon": "public/assets/puzzle-icon.png"
   },
   "side_panel": {
-    "default_path": "src/sidepanel/index.html"
+    "default_path": "side-panel.html"
   },
   "background": {
-    "service_worker": "src/service-worker/background.js",
+    "service_worker": "background.js",
     "type": "module"
   },
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["src/content/content.js"],
+      "js": ["content.js"],
       "run_at": "document_start",
       "all_frames": true
     }
