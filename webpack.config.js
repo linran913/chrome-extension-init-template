@@ -1,6 +1,11 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
 import CopyPlugin from 'copy-webpack-plugin';
+import ZipPlugin from 'zip-webpack-plugin';
+
+import { createRequire } from 'module';
+const require = createRequire(import.meta.url);
+const ExtensionInfo = require('./src/manifest.json');
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -31,6 +36,14 @@ export default {
         { from: 'src/sidepanel/index.html', to: 'side-panel.html' },
         { from: 'public/assets', to: 'public/assets' }
       ]
-    })
+    }),
+    ...(isProduction
+      ? [
+          new ZipPlugin({
+            path: path.resolve(__dirname, 'build'),
+            filename: `${ExtensionInfo.name.replace(/\s+/g, '-')}-${ExtensionInfo.version}.zip`
+          })
+        ]
+      : [])
   ]
 };
